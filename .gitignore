@@ -1,5 +1,6 @@
 # Security: Never commit browser cookies, login sessions, or credentials
 browser_profile/
+browser_profiles/
 *.session
 *.cookies
 *.pem

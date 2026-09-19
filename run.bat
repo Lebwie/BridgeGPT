@@ -14,17 +14,19 @@ echo     [1] ⚡  1-Click Install Dependencies (Playwright)
 echo     [2] 🚀  Start Bridge Watcher Daemon
 echo     [3] 🧪  Run Test Query (Verify Verbatim Output)
 echo     [4] 🔮  Run Deep Thinking Query (/gptdeep)
-echo     [5] 📖  Open Documentation (README.md)
+echo     [5] 👥  Switch ChatGPT Account (Account 1 / Account 2)
+echo     [6] 📖  Open Documentation (README.md)
 echo     [0] ❌  Exit
 echo.
 echo  ======================================================================
-set /p choice="  Enter choice [0-5]: "
+set /p choice="  Enter choice [0-6]: "
 
 if "%choice%"=="1" goto SETUP
 if "%choice%"=="2" goto WATCHER
 if "%choice%"=="3" goto TEST
 if "%choice%"=="4" goto DEEP
-if "%choice%"=="5" goto DOCS
+if "%choice%"=="5" goto ACCOUNTS
+if "%choice%"=="6" goto DOCS
 if "%choice%"=="0" exit /b
 goto MENU
 
@@ -51,6 +53,10 @@ goto MENU
 echo [*] Running Deep Thinking query test...
 python -c "from dualai.client import DualAIClient; c = DualAIClient(); ok, res = c.query('Provide a 2-sentence summary of algorithmic complexity.', deep_mode=True); print(res)"
 pause
+goto MENU
+
+:ACCOUNTS
+python account_manager.py
 goto MENU
 
 :DOCS
