@@ -28,4 +28,4 @@ The system must not stop or ask for trivial permissions. It must execute the con
 
 4. **Step 4: Live Verification & Progress Report**
    - Verify live services (Ollama, Telegram, ADB, Bridge).
-   - Report progress concisely to Divyansh and stand ready for the next evolution step.
+   - Report progress concisely to Krishna and stand ready for the next evolution step.

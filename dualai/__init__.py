@@ -1,8 +1,8 @@
-"""Dual-AI Orchestration Engine (Gemini Antigravity x ChatGPT).
+"""BridgeGPT Orchestration Engine (Gemini Antigravity x ChatGPT).
 
-Enables persistent, bi-directional coordination between Antigravity
-and ChatGPT with zero-truncation, verbatim report delivery.
+Enables persistent, bi-directional coordination between Google Antigravity
+and ChatGPT with zero-truncation, verbatim report delivery and two-way thread sync.
 """
 
-__version__ = "2.0.0"
-__author__ = "Divyansh Prajapati (~DIV)"
+__version__ = "2.1.0"
+__author__ = "Krishna Chopra (Lebwie)"

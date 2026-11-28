@@ -1,37 +1,52 @@
-# 🧠 Dual-AI Bridge (Gemini Antigravity x ChatGPT)
+# 🧠 BridgeGPT (Google Antigravity x ChatGPT)
 
 A persistent, bi-directional, sovereign AI coordination bridge between **Google Antigravity** and **ChatGPT**.
 
-Designed for deep architectural reasoning, zero-truncation markdown extraction, and autonomous pair-programming.
+Designed for deep architectural reasoning, zero-truncation markdown extraction, two-way message synchronization, and autonomous pair-programming.
 
 ---
 
 ## ✨ Features
 
+- **Bi-Directional Synchronization**: Pulls messages and questions written directly in the ChatGPT browser UI back into Antigravity with delta fingerprinting.
 - **100% Verbatim Fidelity**: Guaranteed zero truncation, zero compression, and full markdown preservation.
-- **Deep Thinking Mode (`/gptdeep`)**: Extended 300s timeout with automatic reasoning directive injection.
-- **Standard Fast Consultation (`/gpt`)**: Fast interactive reasoning queries.
+- **Deep Thinking Mode**: Extended timeout with automatic deep reasoning directives.
+- **Standard Fast Consultation (`/bridgegpt`)**: Interactive reasoning queries and continuous thread alignment.
 - **Single-Thread Continuity**: Preserves conversation memory across queries inside the same persistent ChatGPT URL.
-- **Isolated & Lightweight**: No heavy models, weights, or external runtime requirements—pure Playwright automation.
-- **One-Click Control**: Interactive `run.bat` master dashboard.
+- **Isolated & Lightweight**: Clean Playwright automation with process-safe locks for multi-instance integrity.
 
 ---
 
 ## 🚀 Quick Start
 
 ### 1. Setup & Installation
-Run the 1-click setup script:
-```powershell
-setup.bat
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+playwright install chromium
 ```
 
-### 2. Interactive Dashboard
-Launch the control dashboard:
-```powershell
-run.bat
+### 2. Antigravity Skill Integration
+Install the `/bridgegpt` skill into your Antigravity skills directory:
+```bash
+mkdir -p ~/.gemini/config/skills/bridgegpt
+cp .agents/skills/bridgegpt/SKILL.md ~/.gemini/config/skills/bridgegpt/
 ```
 
-### 3. Python API Usage
+### 3. CLI Commands
+```bash
+# Sync new messages from the ChatGPT web UI into Antigravity
+python -m dualai sync --limit 10
+
+# Read recent thread messages without updating read state
+python -m dualai read --limit 10
+
+# Send a query directly via CLI
+python -m dualai query "Review our architecture"
+```
+
+### 4. Python API Usage
 ```python
 from dualai.client import DualAIClient
 
@@ -43,6 +58,10 @@ success, response = client.query("Explain distributed consensus in 3 paragraphs"
 # Deep Thinking Mode Query
 success, deep_response = client.query("Design an atomic transactional lock engine", deep_mode=True)
 print(deep_response)
+
+# Two-Way Sync
+success, payload = client.sync(limit=10)
+print(f"Unread turns from thread: {payload['unread_count']}")
 ```
 
 ---
@@ -50,53 +69,29 @@ print(deep_response)
 ## 📁 Repository Structure
 
 ```text
-c:\Dev\dual-ai\
-├── .agents\skills\
-│   ├── gpt\SKILL.md          # /gpt skill definition
-│   └── gptdeep\SKILL.md      # /gptdeep skill definition
-├── bridge\
-│   ├── prompt.md             # Input query buffer
-│   └── report.md             # Output verbatim report buffer
-├── browser_profile\          # Persistent browser session
-├── dualai\
-│   ├── browser.py            # Playwright driver
-│   ├── client.py             # High-level query API
-│   ├── config.py             # Settings loader
-│   ├── watcher.py            # Background file watcher
-│   └── utils\                # Logger and text cleaner
-├── tests\                    # Integrity test suite
-├── ARCHITECTURE.md           # Deep system design
-├── BRIDGE_PROTOCOL.md        # File IPC protocol
-├── RULES.md                  # Non-negotiable operating rules
-├── config.json               # System configuration
-└── run.bat                   # Interactive dashboard
+BridgeGPT/
+├── .agents/skills/
+│   └── bridgegpt/SKILL.md     # /bridgegpt skill definition
+├── bridge/
+│   ├── prompt.md              # Input query buffer (git-ignored)
+│   ├── report.md              # Output verbatim report buffer (git-ignored)
+│   ├── inbox.json             # Structured turns with unread status (git-ignored)
+│   └── sync_state.json        # Seen turn fingerprints (git-ignored)
+├── browser_profile/           # Persistent authenticated browser session (git-ignored)
+├── dualai/
+│   ├── browser.py             # Playwright driver with bi-directional turn extraction
+│   ├── client.py              # High-level query & sync API
+│   ├── config.py              # Configuration loader
+│   ├── __main__.py            # CLI entrypoint (sync, read, query, watch)
+│   └── utils/                 # Logger and text cleaner
+├── tests/                     # Integrity and bi-directional test suite
+├── ARCHITECTURE.md            # Deep system design
+├── BRIDGE_PROTOCOL.md         # File IPC protocol
+├── RULES.md                   # Operating rules
+└── config.json                # System configuration
 ```
 
 ---
 
-## 💖 Sponsor & Support
-
-If this project helps streamline your AI development workflows, you can support ongoing maintenance:
-
-<details>
-<summary><b>💖 Sponsor via UPI / Google Pay (Click to expand)</b></summary>
-<br>
-
-| Field | Details |
-| :--- | :--- |
-| **Recipient** | Divyansh Prajapati |
-| **UPI ID** | `surajdivyansh104-1@oksbi` |
-| **Supported Apps** | Google Pay, PhonePe, Paytm, BHIM, Navi, Any UPI App |
-
-<br>
-
-<p align="center">
-  <img src="docs/donate_qr.png" alt="UPI QR Code" width="180" />
-</p>
-
-</details>
-
----
-
 ## 📜 License
-Created by **Divyansh Prajapati (~DIV)**. Licensed under the [MIT License](LICENSE).
+Created by **Krishna Chopra ([Lebwie](https://github.com/Lebwie))**. Licensed under the [MIT License](LICENSE).
