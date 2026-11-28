@@ -26,3 +26,8 @@ history/
 .DS_Store
 Thumbs.db
 desktop.ini
+bridge/inbox.json
+bridge/sync_state.json
+bridge/transcript.md
+bridge/prompt.md
+bridge/report.md
